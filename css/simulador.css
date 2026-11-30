@@ -1,0 +1,1066 @@
+/* ==========================================================================
+   Estilos del Simulador de Recocido Industrial (EDPF 2D)
+   Tema claro (blanco + naranja #fd5f00 + Montserrat/Oxygen) alineado con index.html
+   Encapsulado bajo .sim-root para convivir sin conflictos con Bootstrap 4
+   ========================================================================== */
+
+/* Bloques de integración en la plantilla principal */
+.team-section {
+  background: #ffffff;
+  padding: 5.5rem 0 4.5rem 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.team-eyebrow {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fd5f00;
+  margin-bottom: 0.6rem;
+}
+
+.team-card {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.team-photo-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f8fafc 0%, #eef2f7 100%);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.team-photo-box::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #fd5f00, #f97316);
+  opacity: 0.88;
+  transition: height 0.25s ease, opacity 0.25s ease;
+}
+
+.team-card:hover .team-photo-box {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+  border-color: rgba(253, 95, 0, 0.45);
+}
+
+.team-card:hover .team-photo-box::after {
+  height: 6px;
+  opacity: 1;
+}
+
+.team-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.team-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.team-initials {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(253, 95, 0, 0.35);
+  box-shadow: 0 6px 18px rgba(40, 75, 158, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #284b9e;
+  letter-spacing: 0.04em;
+}
+
+.team-placeholder-tag {
+  font-family: 'Oxygen', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.team-info {
+  padding-top: 1.15rem;
+}
+
+.team-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 0.28rem;
+}
+
+.team-role {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fd5f00;
+  margin-bottom: 0.4rem;
+}
+
+.team-bio {
+  font-family: 'Oxygen', sans-serif;
+  font-size: 0.88rem;
+  color: #6c757d;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.sim-stats {
+  background: #f8f9fa;
+  color: #212529;
+  padding: 3.5rem 0;
+  border-top: 1px solid #e9ecef;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.sim-stats .num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.75rem;
+  font-weight: 900;
+  color: #fd5f00;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.sim-stats .label {
+  font-family: 'Oxygen', sans-serif;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6c757d;
+}
+
+.sim-section {
+  background: #ffffff;
+  color: #212529;
+  padding: 4.5rem 0 4rem 0;
+  border-top: 1px solid #e9ecef;
+  overflow-x: clip;
+}
+
+.sim-section .heading {
+  color: #000000;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.sim-section .lead {
+  color: #6c757d;
+  font-family: 'Oxygen', sans-serif;
+}
+
+.sim-wrap {
+  max-width: 1580px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ==========================================================================
+   Contenedor raíz del simulador (.sim-root)
+   ========================================================================== */
+.sim-root {
+  --bg: #ffffff;
+  --card-bg: #ffffff;
+  --surface-soft: #f8f9fa;
+  --card-border: #e2e8f0;
+  --accent-orange: #fd5f00;
+  --accent-orange-dark: #ea580c;
+  --accent-orange-tert: #f97316;
+  --accent-blue: #0ea5e9;
+  --accent-cyan: #0ea5e9;
+  --accent-ultramar: #284b9e;
+  --accent-green: #059669;
+  --accent-purple: #7c3aed;
+  --text: #212529;
+  --text-muted: #6c757d;
+  --radius: 10px;
+
+  color: var(--text);
+  font-family: 'Oxygen', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sim-root *,
+.sim-root *::before,
+.sim-root *::after {
+  box-sizing: border-box;
+}
+
+.sim-root h1,
+.sim-root h2,
+.sim-root h3,
+.sim-root h4 {
+  font-family: 'Montserrat', sans-serif;
+  color: #000000;
+  margin-top: 0;
+}
+
+.sim-root p {
+  margin-top: 0;
+}
+
+/* Sub-barra de navegación interna del simulador */
+.sim-root .sim-subnav {
+  background: #f8f9fa;
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--accent-orange);
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  margin: 0 auto 20px auto;
+  max-width: 1540px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.sim-root .sim-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.sim-root .nav-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sim-root .sim-nav-link {
+  color: #334155;
+  text-decoration: none !important;
+  font-family: 'Oxygen', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+}
+
+.sim-root .sim-nav-link:hover {
+  color: #ffffff;
+  border-color: var(--accent-orange);
+  background: var(--accent-orange);
+}
+
+/* Layout principal */
+.sim-root .container-layout {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.sim-root .sim-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  width: 100%;
+  min-width: 0;
+}
+
+.sim-root .sim-card h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #000000;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 10px;
+}
+
+.sim-root .top-hero-grid {
+  display: grid;
+  grid-template-columns: 450px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sim-root .top-hero-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 1120px) {
+  .sim-root .top-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pestañas del panel de parámetros */
+.sim-root .tabs-nav {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.sim-root .tab-btn {
+  flex: 1;
+  padding: 8px 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  color: #475569;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sim-root .tab-btn:hover {
+  color: #000000;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.sim-root .tab-btn.active {
+  background: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(253, 95, 0, 0.28);
+}
+
+.sim-root .sim-tab-pane {
+  display: none;
+}
+
+.sim-root .sim-tab-pane.active {
+  display: block;
+}
+
+/* Controles */
+.sim-root .control-group {
+  margin-bottom: 11px;
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  padding: 9px 13px;
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.sim-root .control-group:hover {
+  border-color: rgba(253, 95, 0, 0.4);
+}
+
+.sim-root .control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #334155;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.sim-root .control-val {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent-orange-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sim-root input[type="range"] {
+  width: 100%;
+  height: 5px;
+  background: #cbd5e1;
+  border-radius: 4px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  margin: 4px 0;
+}
+
+.sim-root input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(253, 95, 0, 0.18);
+  cursor: pointer;
+  border: 2px solid #ffffff;
+}
+
+.sim-root input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(253, 95, 0, 0.18);
+  cursor: pointer;
+  border: 2px solid #ffffff;
+}
+
+.sim-root select {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #212529;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-family: 'Oxygen', sans-serif;
+  font-size: 0.84rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.sim-root select:focus {
+  border-color: var(--accent-orange);
+}
+
+.sim-root select option {
+  background: #ffffff;
+  color: #212529;
+}
+
+/* Botones del simulador */
+.sim-root .sim-btn-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sim-root .sim-btn {
+  padding: 11px 16px;
+  border-radius: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.sim-root .sim-btn-primary {
+  background: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(253, 95, 0, 0.25);
+}
+.sim-root .sim-btn-primary:hover {
+  background: #e55600;
+  transform: translateY(-1px);
+}
+
+.sim-root .sim-btn-success {
+  background: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(253, 95, 0, 0.25);
+}
+.sim-root .sim-btn-success:hover {
+  background: #e55600;
+  transform: translateY(-1px);
+}
+
+.sim-root .sim-btn-secondary {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+.sim-root .sim-btn-secondary:hover {
+  background: #e2e8f0;
+  color: #000000;
+}
+
+/* KPIs */
+.sim-root .kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sim-root .kpi-card {
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-root .kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent-blue);
+}
+.sim-root .kpi-card.green::before { background: var(--accent-green); }
+.sim-root .kpi-card.orange::before { background: var(--accent-orange); }
+.sim-root .kpi-card.purple::before { background: var(--accent-purple); }
+.sim-root .kpi-card.cyan::before { background: var(--accent-cyan); }
+
+.sim-root .kpi-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #475569;
+  letter-spacing: 0.03em;
+}
+
+.sim-root .kpi-number {
+  font-size: 1.42rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: #0f172a;
+  margin: 4px 0;
+}
+
+.sim-root .kpi-desc {
+  font-size: 0.84rem;
+  color: #059669;
+  font-weight: 600;
+}
+
+/* Contenedores de gráficas Chart.js */
+.sim-root .hero-chart-container {
+  position: relative;
+  height: 420px;
+  width: 100%;
+}
+
+.sim-root .charts-row-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+@media (max-width: 950px) {
+  .sim-root .charts-row-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sim-root .chart-canvas-container {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+
+/* Sección 2: Optimización Tecno-Económica */
+.sim-root .opt-grid {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.sim-root .opt-grid > * {
+  min-width: 0;
+}
+
+.sim-root .opt-right-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sim-root .opt-chart-card {
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-root .opt-chart-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 430px;
+  width: 100%;
+}
+
+@media (max-width: 1120px) {
+  .sim-root .opt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sim-root .opt-params-box {
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.sim-root .opt-rec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+  margin: 10px 0 12px 0;
+}
+
+.sim-root .opt-rec-table th {
+  color: #475569;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-bottom: 1px solid #cbd5e1;
+  text-align: center;
+}
+
+.sim-root .opt-rec-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  color: #0f172a;
+}
+
+/* Sección 3: Tabla de Sensibilidad y Ponderación */
+.sim-root .table-centered-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.sim-root .param-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: center;
+  color: #1e293b;
+}
+
+.sim-root .param-table th {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 12px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: 2px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.sim-root .param-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.sim-root .param-table tr:hover td {
+  background: rgba(253, 95, 0, 0.04);
+}
+
+.sim-root .weight-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 135px;
+}
+
+.sim-root .weight-bar-bg {
+  width: 100%;
+  max-width: 120px;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sim-root .weight-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.sim-root .rank-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(253, 95, 0, 0.12);
+  color: var(--accent-orange-dark);
+  border: 1px solid rgba(253, 95, 0, 0.3);
+  margin-right: 6px;
+}
+
+.sim-root .elast-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sim-root .elast-neg {
+  background: rgba(5, 150, 105, 0.12);
+  color: #059669;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+}
+
+.sim-root .elast-pos {
+  background: rgba(249, 115, 22, 0.12);
+  color: #ea580c;
+  border: 1px solid rgba(249, 115, 22, 0.35);
+}
+
+.sim-root .elast-neu {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+/* Sección 4: Diagrama de Fases Fe-C */
+.sim-root .fases-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 1120px) {
+  .sim-root .fases-layout-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sim-root .fases-canvas-box {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sim-root .fases-hud-panel {
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.sim-root .hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.88rem;
+}
+
+.sim-root .hud-row:last-child {
+  border-bottom: none;
+}
+
+.sim-root .fases-legend-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.sim-root .legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8f9fa;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #dee2e6;
+}
+
+/* Sección 5: Error y Verificación Numérica */
+.sim-root .error-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.sim-root .error-box {
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: left;
+}
+
+.sim-root .error-box h4 {
+  font-size: 0.92rem;
+  color: #0f172a;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sim-root .error-val-big {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #000000;
+  margin: 4px 0;
+}
+
+.sim-root .error-sub {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.sim-root .ref-input {
+  background: #ffffff;
+  border: 1px solid var(--accent-orange);
+  color: #0f172a;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 6px;
+  width: 92px;
+  text-align: right;
+  outline: none;
+}
+
+/* Sección 6: Mapas Térmicos 2D */
+.sim-root .recocido-results-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sim-root .recocido-controls-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 12px 0 16px 0;
+}
+
+.sim-root .recocido-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 12px;
+}
+
+@media (max-width: 950px) {
+  .sim-root .recocido-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sim-root .recocido-card {
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  min-width: 0;
+}
+
+.sim-root .heatmap-canvas {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  display: block;
+  margin: 10px auto;
+  background: #ffffff;
+}
+
+.sim-root .time-selector {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-root .time-btn {
+  padding: 7px 14px;
+  font-family: 'Oxygen', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  transition: all 0.2s;
+}
+
+.sim-root .time-btn:hover {
+  color: #000000;
+  border-color: var(--accent-orange);
+}
+
+.sim-root .time-btn.active {
+  background: var(--accent-orange);
+  color: #ffffff;
+  border-color: var(--accent-orange);
+  font-weight: 700;
+}
+
+.sim-root .palette-btn {
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fff7ed;
+  border: 1px solid rgba(253, 95, 0, 0.35);
+  color: #c2410c;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+/* Sección 8: Ecuaciones Exactas (colapsable) */
+.sim-root .eq-toggle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sim-root .math-centered-container.collapsed {
+  display: none;
+}
+
+.sim-root .math-centered-container {
+  max-width: 1120px;
+  margin: 18px auto 0 auto;
+  text-align: center;
+}
+
+.sim-root .math-card {
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sim-root .math-card h4 {
+  font-size: 0.95rem;
+  color: var(--accent-orange-dark);
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+  text-align: center;
+}
+
+.sim-root .math-note {
+  font-size: 0.9rem;
+  color: #334155;
+  margin: 8px auto 12px auto;
+  max-width: 920px;
+  line-height: 1.6;
+}
+
+.sim-root .eq-centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 12px 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: #0f172a;
+}
+
+.sim-root .eq-centered .katex-display {
+  margin: 0 !important;
+  text-align: center !important;
+  max-width: 100%;
+}
+
+.sim-root .eq-centered .katex {
+  font-size: 0.92rem;
+}
+
+.sim-root .katex {
+  font-size: 1.0rem;
+}

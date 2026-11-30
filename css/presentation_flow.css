@@ -1,0 +1,399 @@
+/* ==========================================================================
+   ESTILOS DE FLUJO LINEAL POR DIAPOSITIVA (PRESENTACIÓN TERNIUM)
+   Tipografía unificada, animaciones CSS vivas y elementos decorativos formales
+   ========================================================================== */
+
+/* 1. TIPOGRAFÍA Y CUERPO UNIFICADO */
+body {
+  font-family: 'Oxygen', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  color: #1e293b;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6,
+.slide-heading, .slide-tag, .navbar-brand {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  letter-spacing: -0.01em;
+}
+
+.font-mono, .kpi-number, .control-val {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* 2. SECCIONES DE DIAPOSITIVA */
+.slide-section {
+  padding: 5rem 0 4rem 0;
+  border-bottom: 1px solid #e9ecef;
+  position: relative;
+  background: #ffffff;
+}
+
+.slide-section.alt-bg {
+  background: #f8fafc;
+}
+
+.slide-section.dark-bg {
+  background: #111827;
+  color: #ffffff;
+}
+
+.slide-tag {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fd5f00;
+  margin-bottom: 0.6rem;
+}
+
+.slide-tag.light {
+  color: #fb923c;
+}
+
+.slide-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.85rem;
+  line-height: 1.25;
+}
+
+.slide-section.dark-bg .slide-heading {
+  color: #ffffff;
+}
+
+.slide-subheading {
+  font-family: 'Oxygen', sans-serif;
+  font-size: 1.05rem;
+  color: #475569;
+  max-width: 860px;
+  line-height: 1.6;
+  margin-bottom: 2.2rem;
+}
+
+.slide-section.dark-bg .slide-subheading {
+  color: #cbd5e1;
+}
+
+/* Tarjeta contenedora de diapositiva */
+.slide-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 26px 30px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+/* CUADRO MORADO ESTILO ORIGINAL PARA LA BRECHA DE FOURIER */
+.fourier-purple-card {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(139, 92, 246, 0.04) 100%);
+  border: 1.5px solid rgba(124, 58, 237, 0.35);
+  border-left: 5px solid #7c3aed;
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-top: 18px;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+  font-family: 'Oxygen', sans-serif;
+}
+
+.fourier-purple-card .fourier-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #6d28d9;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fourier-purple-card .fourier-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #1e1b4b;
+  font-weight: 500;
+  margin: 0;
+}
+
+.fourier-purple-card .fourier-text strong {
+  color: #5b21b6;
+  font-weight: 700;
+}
+
+/* TABLA DE SENSIBILIDAD CON SLIDER / SCROLLBAR HORIZONTAL */
+.param-table-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  scrollbar-width: thin;
+  scrollbar-color: #fd5f00 #f1f5f9;
+}
+
+.param-table-scroll-wrapper::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.param-table-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: #fd5f00;
+  border-radius: 4px;
+}
+
+.param-table-scroll-wrapper::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.param-table-scroll-wrapper .param-table {
+  min-width: 840px;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+/* Callout formal estándar */
+.slide-callout-box {
+  background: rgba(253, 95, 0, 0.05);
+  border-left: 4px solid #fd5f00;
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+/* Indicadores de diapositiva */
+.slide-number-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(253, 95, 0, 0.12);
+  color: #ea580c;
+  border: 1px solid rgba(253, 95, 0, 0.35);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+/* Botones de selección de casos en diapositiva */
+.slide-case-btn {
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  color: #334155;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slide-case-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.slide-case-btn.active {
+  background: #fd5f00;
+  border-color: #fd5f00;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(253, 95, 0, 0.25);
+}
+
+/* ==========================================================================
+   3. ELEMENTOS DECORATIVOS CORPORATIVOS Y ANIMACIONES NATURALES
+   Iconografía sobria, transiciones suaves y micro-interacciones formales
+   ========================================================================== */
+
+/* Badges de iconos corporativos */
+.corp-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.corp-icon-badge.orange {
+  background: rgba(253, 95, 0, 0.10);
+  border: 1px solid rgba(253, 95, 0, 0.25);
+  color: #fd5f00;
+  animation: subtle-breathe 4s ease-in-out infinite;
+}
+
+.corp-icon-badge.green {
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #059669;
+  animation: subtle-breathe 4.5s ease-in-out infinite 0.6s;
+}
+
+.corp-icon-badge.blue {
+  background: rgba(40, 75, 158, 0.10);
+  border: 1px solid rgba(40, 75, 158, 0.25);
+  color: #284b9e;
+  animation: subtle-breathe 5s ease-in-out infinite 1.2s;
+}
+
+.corp-icon-badge:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+/* Animación sutil de respiración/presencia (formal para ejecutivos) */
+@keyframes subtle-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+}
+
+/* Animaciones sutiles para restricciones y beneficios */
+.tech-micro-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #fd5f00;
+  transition: all 0.25s ease;
+}
+
+.tech-micro-icon:hover {
+  background: rgba(253, 95, 0, 0.12);
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   4. CRONÓMETRO INTEGRADO EN BARRA OSCURA SUPERIOR (STICKY EN PANTALLA)
+   ========================================================================== */
+.top-timer-header-strip {
+  background: #0b0f19;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 0;
+  color: #e2e8f0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.top-timer-strip-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.top-timer-badge-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(253, 95, 0, 0.4);
+  border-radius: 20px;
+  padding: 3px 12px;
+}
+
+.timer-digits {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fd5f00;
+  min-width: 56px;
+  text-align: center;
+}
+
+.timer-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.timer-btn:hover {
+  background: #fd5f00;
+  border-color: #fd5f00;
+  transform: scale(1.08);
+}
+
+.timer-btn.reset-btn:hover {
+  background: #64748b;
+  border-color: #64748b;
+}
+
+/* MARCO ELEGANTE PARA LAS FIGURAS DEL REPORTE */
+.report-image-frame {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  text-align: center;
+  margin-top: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.report-image-frame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.report-image-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.report-image-caption {
+  font-size: 0.80rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+}
