@@ -990,20 +990,20 @@ function ejecutarOptimizacionHorno(aplicarSliders = true) {
 // =========================================================================
 function calcularSensibilidadEDPF(pActual, acero, simActual) {
   const definiciones = [
-    { id: 'rampa',    nom: 'Rampa de Calentamiento (dT/dt)', u: '°C/s',   desc: 'Controla el gradiente térmico externo del gas en la cámara' },
-    { id: 'fc',       nom: 'Contacto Interlaminar (f_c)',    u: '%',      desc: 'Fracción real de contacto metal–metal entre espiras (gobierna ξ_geo, α y β)' },
-    { id: 'kgas0',    nom: 'Conductividad Base Gas (k_gas,0)', u: 'W/m·K', desc: 'Conductividad del gas protector a 298.15 K (escala como ((T+273.15)/298.15)^0.78 en convección, brecha y α, β)' },
-    { id: 'rext',     nom: 'Radio Exterior Bobina (R_ext)',  u: 'm',      desc: 'Define la longitud característica radial L₀ y la escala de espiras N_esp' },
-    { id: 'tumbral',  nom: 'Umbral de Recocido (T_umbral)',  u: '°C',     desc: 'Temperatura objetivo de recristalización y conductividad k_H2(T_ref)' },
-    { id: 'kr0',      nom: 'Conductividad Radial Base (kr0)',u: 'W/m·K',  desc: 'Resistencia térmica de contacto entre espiras enrolladas' },
-    { id: 'rint',     nom: 'Radio Interior Mandril (R_int)', u: 'm',      desc: 'Área convectiva interna y espesor radial efectivo L₀' },
-    { id: 'caudal',   nom: 'Caudal Volumétrico H₂ (Q)',      u: 'ft³/min', desc: 'Controla la velocidad anular, el número de Reynolds (Re) y el coeficiente h_c' },
-    { id: 'presion',  nom: 'Presión Hidrógeno (P_H2)',       u: 'bar',    desc: 'Aumenta densidad del gas protector ρ_H2 y transporte convectivo' },
-    { id: 'deltaH',   nom: 'Entalpía Transición (ΔH)',       u: 'J/kg',   desc: 'Calor latente absorbido durante transformación de fase' },
-    { id: 'hc',       nom: 'Ancho Axial Bobina (H_c)',       u: 'm',      desc: 'Longitud de trayectoria axial y área lateral expuesta' },
-    { id: 'kz0',      nom: 'Conductividad Acero (k_z0)',     u: 'W/m·K',  desc: 'Conductividad del acero sólido k_acero (conducción axial y contraste ξ_geo)' },
-    { id: 'dcamp',    nom: 'Diámetro de Campana (D_camp)',   u: 'm',      desc: 'Diámetro hidráulico D_hid del canal anular exterior' },
-    { id: 'deltalam', nom: 'Paso Interlaminar (δ_lam)',     u: 'mm',     desc: 'Espesor interlaminar que escala N_esp, α, β y el tiempo de relajación τ_char' }
+    { id: 'rampa',    nom: 'Rampa de Calentamiento',        u: '°C/s',   desc: 'Controla el gradiente térmico externo del gas en la cámara' },
+    { id: 'fc',       nom: 'Contacto Interlaminar',          u: '%',      desc: 'Fracción real de contacto metal–metal entre espiras' },
+    { id: 'kgas0',    nom: 'Conductividad del Gas',         u: 'W/m·K',  desc: 'Conductividad del gas protector según temperatura y pureza' },
+    { id: 'rext',     nom: 'Radio Exterior de Bobina',       u: 'm',      desc: 'Define la longitud característica radial y masa de la bobina' },
+    { id: 'tumbral',  nom: 'Temperatura Umbral de Recocido', u: '°C',     desc: 'Temperatura objetivo para recristalización completa ferrítica' },
+    { id: 'kr0',      nom: 'Conductividad Térmica Radial',   u: 'W/m·K',  desc: 'Resistencia térmica efectiva en dirección perpendicular al laminado' },
+    { id: 'rint',     nom: 'Radio Interior del Mandril',     u: 'm',      desc: 'Área convectiva interna y espesor radial efectivo' },
+    { id: 'caudal',   nom: 'Caudal de Gas Hidrógeno',        u: 'ft³/min', desc: 'Controla la velocidad anular de circulación y el coeficiente convectivo' },
+    { id: 'presion',  nom: 'Presión de Gas Hidrógeno',       u: 'bar',    desc: 'Densidad del gas protector y capacidad de transporte convectivo' },
+    { id: 'deltaH',   nom: 'Entalpía de Transición',         u: 'J/kg',   desc: 'Calor latente absorbido durante la transformación de fase' },
+    { id: 'hc',       nom: 'Altura Axial de Bobina',         u: 'm',      desc: 'Longitud de trayectoria axial y área lateral expuesta' },
+    { id: 'kz0',      nom: 'Conductividad del Acero',        u: 'W/m·K',  desc: 'Conductividad térmica axial del acero sólido' },
+    { id: 'dcamp',    nom: 'Diámetro de Campana',            u: 'm',      desc: 'Diámetro hidráulico del canal anular exterior' },
+    { id: 'deltalam', nom: 'Espesor de Lámina',              u: 'mm',     desc: 'Calibre del fleje que gobierna la inercia difusiva térmica' }
   ];
 
   const prevModo = _modoRapido;
@@ -1398,7 +1398,7 @@ function dibujarDiagramaFasesSuperpuesto(acero, pActual, simActual, simBase) {
   document.getElementById('lblCarbonoFases').innerText = `${acero.C.toFixed(2)}% C — ${acero.nombre}`;
   document.getElementById('fasesResumenTrayectoria').innerHTML = `
     <span class="legend-pill"><span style="width:10px;height:10px;border-radius:50%;background:#10b981;display:inline-block;"></span> Simulación Actual: <strong>${simActual.tiempo.toFixed(2)} h</strong></span>
-    <span class="legend-pill"><span style="width:10px;height:10px;border-radius:50%;background:#f97316;display:inline-block;"></span> Caso Base Calibrado: <strong>${simBase.tiempo.toFixed(2)} h</strong></span>
+    <span class="legend-pill"><span style="width:10px;height:10px;border-radius:50%;background:#f97316;display:inline-block;"></span> Caso Base (Parámetros de Planta): <strong>${simBase.tiempo.toFixed(2)} h</strong></span>
     <span class="legend-pill"><span style="width:10px;height:10px;border-radius:50%;background:#0ea5e9;display:inline-block;"></span> Gradiente ΔT: <strong>${simActual.deltaT.toFixed(1)} °C</strong></span>
     <span class="legend-pill"><span style="width:10px;height:10px;border-radius:50%;background:#ef4444;display:inline-block;"></span> Límite Sticking: <strong>890 °C</strong></span>
   `;
@@ -1431,7 +1431,7 @@ function dibujarDiagramaFasesSuperpuesto(acero, pActual, simActual, simBase) {
           <strong style="font-family:'JetBrains Mono',monospace; color:#059669;">${simActual.tiempo.toFixed(2)} h</strong>
         </div>
         <div class="hud-row">
-          <span style="color:#d9480f;">Duración Caso Base:</span>
+          <span style="color:#d9480f;">Duración Base (Planta):</span>
           <strong style="font-family:'JetBrains Mono',monospace; color:#d9480f;">${simBase.tiempo.toFixed(2)} h</strong>
         </div>
         <div class="hud-row">
@@ -1948,7 +1948,7 @@ function initCharts() {
     data: {
       datasets: [
         { label: 'Punto Frío (Configuración Actual)', data: [], borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.13)', borderWidth: 3.2, fill: true, tension: 0.25, pointRadius: 0 },
-        { label: 'Punto Frío (Caso Base Calibrado)', data: [], borderColor: '#f97316', borderWidth: 2.4, borderDash: [6, 4], fill: false, tension: 0.25, pointRadius: 0 },
+        { label: 'Punto Frío — Caso Base (Parámetros de Planta)', data: [], borderColor: '#f97316', borderWidth: 2.4, borderDash: [6, 4], fill: false, tension: 0.25, pointRadius: 0 },
         { label: 'Superficie Exterior (Actual)', data: [], borderColor: '#0ea5e9', borderWidth: 1.9, borderDash: [2, 2], fill: false, tension: 0.25, pointRadius: 0 },
         { label: 'Umbral Recocido', data: [], borderColor: '#a21caf', borderWidth: 2.0, borderDash: [4, 4], pointRadius: 0, fill: false },
         { label: 'Gas protector (rampa actual)', data: [], borderColor: '#284b9e', borderWidth: 2.3, borderDash: [7, 5], pointRadius: 0, pointHoverRadius: 4, fill: false, tension: 0, order: 10 }
@@ -2333,7 +2333,7 @@ function exportarExcel() {
     ["Concentración de Carbono", acero.C + " %"],
     ["Temperatura de Umbral", p.tumbral + " °C"],
     [],
-    ["INDICADOR (KPI)", "SIMULACIÓN ACTUAL", "CASO BASE CALIBRADO", "UNIDADES"],
+    ["INDICADOR (KPI)", "SIMULACIÓN ACTUAL", "CASO BASE (PARÁMETROS DE PLANTA)", "UNIDADES"],
     ["Tiempo Total de Ciclo", ultimaSimActual.tiempo.toFixed(2), ultimaSimBase.tiempo.toFixed(2), "Horas"],
     ["Variación de Tiempo vs Base", (((ultimaSimActual.tiempo - ultimaSimBase.tiempo) / ultimaSimBase.tiempo) * 100).toFixed(2), "0.00", "%"],
     ["Gradiente Térmico Residual", ultimaSimActual.deltaT.toFixed(1), ultimaSimBase.deltaT.toFixed(1), "°C"],
