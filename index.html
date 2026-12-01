@@ -140,15 +140,15 @@
         </div>
       </div>
 
-      <div class="slider-item" style="background-image: url('images/imagen presentación_2.jpg'); background-color: #1b1d21;">
+      <div class="slider-item" style="background-image: linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.88)), url('images/imagen presentación_2.jpg'); background-color: #0b0f19; background-size: cover; background-position: center;">
         <div class="container">
           <div class="row slider-text align-items-center justify-content-center">
             <div class="col-lg-9 text-center col-sm-12 element-animate">
-              <span class="slide-tag light" style="font-size:0.92rem; letter-spacing:0.18em; color:#fd5f00; font-weight:800; display:inline-block; margin-bottom:12px;">ENFOQUE TECNO-ECONÓMICO</span>
-              <h1 class="mb-4" style="font-size:2.5rem; font-weight:900; line-height:1.25;">
+              <span class="slide-tag light" style="font-size:0.92rem; letter-spacing:0.18em; color:#fd5f00; font-weight:800; display:inline-block; margin-bottom:12px; text-shadow: 0 2px 8px rgba(0,0,0,0.9);">ENFOQUE TECNO-ECONÓMICO</span>
+              <h1 class="mb-4" style="font-size:2.5rem; font-weight:900; line-height:1.25; text-shadow: 0 2px 14px rgba(0,0,0,0.95);">
                 <span>AHORRO ENERGÉTICO, LIBERACIÓN DE CAPACIDAD Y SEGURIDAD METALÚRGICA</span>
               </h1>
-              <p class="mb-5 w-75 mx-auto" style="font-size:1.15rem; color:#e2e8f0;">
+              <p class="mb-5 w-75 mx-auto" style="font-size:1.15rem; color:#f1f5f9; text-shadow: 0 1px 8px rgba(0,0,0,0.85);">
                 Reducción de hasta -33.2% en costo operativo \(J\), mitigación de 125 t CO₂/año por base y margen anti-sticking garantizado.
               </p>
               <div>
@@ -206,7 +206,7 @@
           <div class="col-12 col-sm-6 col-lg-3 element-animate">
             <div class="team-card">
               <div class="team-photo-box">
-                <img src="images/foto_carlos.jpg" alt="Carlos Guillermo Almaraz Arrambide" onerror="this.onerror=null; this.src='images/industrial_img_3.jpg';">
+                <img src="images/foto_carlos.jpeg" alt="Carlos Guillermo Almaraz Arrambide" onerror="this.onerror=null; this.src='images/foto_carlos.jpg';">
               </div>
               <div class="team-info">
                 <h3 class="team-name">Carlos Guillermo<br>Almaraz Arrambide</h3>
@@ -220,7 +220,7 @@
           <div class="col-12 col-sm-6 col-lg-3 element-animate">
             <div class="team-card">
               <div class="team-photo-box">
-                <img src="images/foto_rafael.jpg" alt="Rafael Alejandro Arvizu Jiménez" onerror="this.onerror=null; this.src='images/industrial_img_4.jpg';">
+                <img src="images/foto_rafa.jpeg" alt="Rafael Alejandro Arvizu Jiménez" onerror="this.onerror=null; this.src='images/foto_rafael.jpg';">
               </div>
               <div class="team-info">
                 <h3 class="team-name">Rafael Alejandro<br>Arvizu Jiménez</h3>
@@ -689,27 +689,24 @@
 
           <!-- VISTA 1: RESPUESTA TÉRMICA COMPARATIVA (POR DEFECTO) -->
           <div id="vistaTermica">
-            <div class="kpi-grid">
+            <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
               <div class="kpi-card green" id="cardTiempoActual">
                 <div class="kpi-label">Tiempo Simulación Actual</div>
                 <div class="kpi-number" id="kpiTiempoActual">19.07 h</div>
                 <div class="kpi-desc" id="kpiVariacion">Variación vs Base: 0.0%</div>
               </div>
               <div class="kpi-card orange">
-                <div class="kpi-label">Tiempo Caso Base Calibrado</div>
+                <div class="kpi-label">Tiempo Caso Base (Parámetros de Planta)</div>
                 <div class="kpi-number" id="kpiTiempoBase">19.07 h</div>
-                <div class="kpi-desc" style="color:var(--text-muted);">Referencia (α=0.85, β=1.92)</div>
+                <div class="kpi-desc" style="color:var(--text-muted);">Condiciones operativas reales verificadas</div>
               </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Coeficiente Convectivo \(h_c\)</div>
-                <div class="kpi-number" id="kpiHc">48.8 W/m²K</div>
-                <div class="kpi-desc" style="color:#0284c7;">Circuito cerrado H₂ (Q = 52,000 ft³/min)</div>
-              </div>
-              <div class="kpi-card purple">
-                <div class="kpi-label">Gradiente Térmico (\(\Delta T\))</div>
-                <div class="kpi-number" id="kpiGrad">211.5 °C<div style="font-size:0.84rem; font-weight:600; color:#64748b; margin-top:2px;">380.7 °F</div></div>
-                <div class="kpi-desc" id="kpiMaxSurf" style="color:#6d28d9;">T<sub>max</sub>: 846.7 °C (1,556 °F) (Seguro)</div>
-              </div>
+            </div>
+
+            <!-- Contenedores técnicos ocultos para telemetría JS -->
+            <div style="display:none;" aria-hidden="true">
+              <span id="kpiHc">48.8 W/m²K</span>
+              <span id="kpiGrad">211.5 °C</span>
+              <span id="kpiMaxSurf">T_max: 846.7 °C</span>
             </div>
 
             <div class="hero-chart-container">
@@ -911,7 +908,7 @@
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:12px; margin-bottom:12px;">
           <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; box-shadow:0 2px 8px rgba(0,0,0,0.03);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-weight:700; font-size:0.86rem; color:#1e293b;">#1 Rampa Térmica (\(\dot{T}\))</span>
+              <span style="font-weight:700; font-size:0.86rem; color:#1e293b;">#1 Rampa de Calentamiento</span>
               <strong style="color:#284b9e; font-family:'JetBrains Mono',monospace; font-size:1.05rem;">68.7%</strong>
             </div>
             <div style="height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden;">
@@ -925,7 +922,7 @@
 
           <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; box-shadow:0 2px 8px rgba(0,0,0,0.03);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-weight:700; font-size:0.86rem; color:#1e293b;">#2 Espesor Lámina (\(\delta_{lam}\))</span>
+              <span style="font-weight:700; font-size:0.86rem; color:#1e293b;">#2 Espesor de Lámina</span>
               <strong style="color:#fd5f00; font-family:'JetBrains Mono',monospace; font-size:1.05rem;">18.5%</strong>
             </div>
             <div style="height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden;">
@@ -939,7 +936,7 @@
 
           <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; box-shadow:0 2px 8px rgba(0,0,0,0.03);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-weight:700; font-size:0.86rem; color:#1e293b;">#3 Contacto (\(f_c\))</span>
+              <span style="font-weight:700; font-size:0.86rem; color:#1e293b;">#3 Contacto Interlaminar</span>
               <strong style="color:#059669; font-family:'JetBrains Mono',monospace; font-size:1.05rem;">4.6%</strong>
             </div>
             <div style="height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden;">
@@ -953,7 +950,7 @@
 
           <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px; box-shadow:0 2px 8px rgba(0,0,0,0.03);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <span style="font-weight:700; font-size:0.86rem; color:#1e293b;">#4 Cond. Gas (\(k_{gas}\))</span>
+              <span style="font-weight:700; font-size:0.86rem; color:#1e293b;">#4 Conductividad del Gas</span>
               <strong style="color:#0ea5e9; font-family:'JetBrains Mono',monospace; font-size:1.05rem;">4.0%</strong>
             </div>
             <div style="height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden;">
@@ -1569,7 +1566,7 @@
                   <span class="badge badge-primary px-3 py-2" style="background:#fd5f00; font-size:0.80rem;">Fase Inmediata</span>
                 </div>
                 <p style="font-size:0.95rem; color:#475569; line-height:1.65; margin:0;">
-                  Ejecutar un piloto durante <strong>12 cargas consecutivas de acero SAE 1006</strong>, escalando gradualmente la rampa \(\dot{T}\) hacia \(0.1100\,^\circ\text{C/s}\) y modulando el caudal \(Q\) entre 25,000 y 52,000 \(\text{ft}^3/\text{min}\) bajo supervisión de termopares testigo en punto frío.
+                  Ejecutar un piloto durante <strong>12 cargas consecutivas de acero SAE 1006</strong>, escalando gradualmente la rampa de calentamiento hacia <strong>0.1100 °C/s</strong> y modulando el caudal entre <strong>25,000 y 52,000 ft³/min</strong> bajo supervisión de termopares testigo en punto frío.
                 </p>
               </div>
 
@@ -1581,7 +1578,7 @@
                   <span class="badge badge-secondary px-3 py-2" style="font-size:0.80rem;">Logística Diaria</span>
                 </div>
                 <p style="font-size:0.95rem; color:#475569; line-height:1.65; margin:0;">
-                  Incorporar en el sistema de programación diaria la agrupación obligatoria por familias de espesor de lámina (\(\delta_{lam}\)), evitando emparejar calibres gruesos con láminas delgadas en una misma base.
+                  Incorporar en el sistema de programación diaria la agrupación obligatoria por familias de espesor de lámina, evitando emparejar calibres gruesos con láminas delgadas en una misma base.
                 </p>
               </div>
 
@@ -1619,19 +1616,33 @@
     <footer class="site-footer" role="contentinfo">
       <div class="container">
         <div class="row mb-5">
-          <div class="col-md-5 mb-5">
+          <div class="col-md-4 mb-5">
             <h3>Acerca del simulador</h3>
-            <p class="mb-5">Simulador interactivo de recocido industrial basado en un modelo térmico EDPF 2D, con análisis de sensibilidad, optimización de costos y verificación numérica.</p>
+            <p class="mb-4" style="font-size:0.92rem; color:#64748b; line-height:1.6;">Simulador interactivo de recocido industrial basado en un modelo térmico EDPF 2D, analítica de 535 lotes de planta y optimización de costos operacionales.</p>
           </div>
-          <div class="col-md-4 mb-5 pl-md-5">
-            <h3>Contacto</h3>
-            <ul class="list-unstyled footer-link">
-              <li class="d-block"><strong style="color:#0f172a; font-size:1rem;">Rafael Arvizu</strong></li>
-              <li class="d-block mt-2"><span class="d-block" style="color:#64748b; font-size:0.85rem;">Correo:</span><a href="mailto:rarvizu271@gmail.com" style="color:#fd5f00; font-weight:600;">rarvizu271@gmail.com</a></li>
-              <li class="d-block mt-2"><span class="d-block" style="color:#64748b; font-size:0.85rem;">Teléfono:</span><a href="tel:+528121210004" style="color:#0f172a; font-weight:600;">81 2121 0004</a></li>
-            </ul>
+          <div class="col-md-6 mb-5 pl-md-4">
+            <h3 style="margin-bottom:18px;">Equipo de Contacto</h3>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:16px;">
+              <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px;">
+                <strong style="color:#0f172a; font-size:0.95rem; display:block;">Rafael Arvizu</strong>
+                <div style="margin-top:6px;"><span style="color:#64748b; font-size:0.76rem; text-transform:uppercase; font-weight:700; display:block;">Correo:</span><a href="mailto:rarvizu271@gmail.com" style="color:#fd5f00; font-weight:600; font-size:0.85rem; word-break:break-all;">rarvizu271@gmail.com</a></div>
+                <div style="margin-top:4px;"><span style="color:#64748b; font-size:0.76rem; text-transform:uppercase; font-weight:700; display:block;">Teléfono:</span><a href="tel:+528121210004" style="color:#0f172a; font-weight:600; font-size:0.85rem;">81 2121 0004</a></div>
+              </div>
+
+              <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px;">
+                <strong style="color:#0f172a; font-size:0.95rem; display:block;">Carlos Almaraz</strong>
+                <div style="margin-top:6px;"><span style="color:#64748b; font-size:0.76rem; text-transform:uppercase; font-weight:700; display:block;">Correo:</span><a href="mailto:almarazcg07@gmail.com" style="color:#fd5f00; font-weight:600; font-size:0.85rem; word-break:break-all;">almarazcg07@gmail.com</a></div>
+                <div style="margin-top:4px;"><span style="color:#64748b; font-size:0.76rem; text-transform:uppercase; font-weight:700; display:block;">Teléfono:</span><a href="tel:+528125677981" style="color:#0f172a; font-weight:600; font-size:0.85rem;">81 2567 7981</a></div>
+              </div>
+
+              <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:12px 14px;">
+                <strong style="color:#0f172a; font-size:0.95rem; display:block;">Judith Álvarez</strong>
+                <div style="margin-top:6px;"><span style="color:#64748b; font-size:0.76rem; text-transform:uppercase; font-weight:700; display:block;">Correo:</span><a href="mailto:sgh.judith.alvarez@gmail.com" style="color:#fd5f00; font-weight:600; font-size:0.85rem; word-break:break-all;">sgh.judith.alvarez@gmail.com</a></div>
+                <div style="margin-top:4px;"><span style="color:#64748b; font-size:0.76rem; text-transform:uppercase; font-weight:700; display:block;">Teléfono:</span><a href="tel:+528711374877" style="color:#0f172a; font-weight:600; font-size:0.85rem;">87 1137 4877</a></div>
+              </div>
+            </div>
           </div>
-          <div class="col-md-3 mb-5">
+          <div class="col-md-2 mb-5">
             <h3>Enlaces</h3>
             <ul class="list-unstyled footer-link">
               <li><a href="#inicio">Inicio</a></li>
